@@ -1,0 +1,27 @@
+@startuml
+
+skinparam Arrow {
+    MessageAlignment center   ' or right / center
+}
+
+state "Welcome Screen" as Welcome #999999
+[*] --> Welcome
+Welcome --> Countdown : joystick\npressed
+Welcome -[hidden]-> Countdown
+
+state Countdown #ffff99
+Countdown --> Welcome : joystick\npressed
+Countdown --> Playing : countdown\ncomplete
+
+state "Playing Song" as Playing #99ffff
+Playing --> Welcome : joystick\npressed
+Playing --> WinScreen : song complete\nand accuracy\nthreshold passed
+Playing --> LoseScreen : song complete\nand accuracy\nthreshold\nNOT passed
+
+state "Win Screen" as WinScreen #99ff99
+WinScreen --> Welcome : joystick\npressed
+
+state "Lose Screen" as LoseScreen #ff9999
+LoseScreen --> Welcome : joystick\npressed
+
+@enduml

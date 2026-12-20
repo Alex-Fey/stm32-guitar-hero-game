@@ -1,0 +1,7 @@
+Adafruit TFT Shield: PC1, PB2
+Buzzer: PA8
+
+Yellow button: PC5
+Green button: PC4
+Blue button: PC3
+Red button: PC2
